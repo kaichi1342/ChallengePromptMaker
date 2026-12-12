@@ -162,12 +162,9 @@ If the global pressure setting is off, then this plugin pressure setting will al
 
 ### Download
 - **[Source](https://github.com/kaichi1342/ChallengePromptMaker)**
-
-For Krita 5.2.x
-- **[ZIP](https://github.com/kaichi1342/ChallengePromptMaker/archive/refs/heads/v.0.1.3.zip)**
-
-For Krita 6.0.x
-- **[ZIP](https://github.com/kaichi1342/ChallengePromptMaker/archive/refs/heads/v.0.1.3b.zip)**
+ 
+For Krita 5.3x, Krita 6.0.x
+- **[ZIP](https://github.com/kaichi1342/ChallengePromptMaker/archive/refs/heads/v.0.1.3c.zip)**
 
 ### Install
 
@@ -185,7 +182,9 @@ if not enable it by going to Settings -> Configure Krita -> **Python Plugin Mana
 ### Tested Platforms
 - Krita 5.1.1 
 - Krita 5.2.x
+- Krita 5.3.x
 - Krita 6.0 beta 2 
+- Krita 6.1 Prealpha
 
 ### Release Log
 2026-12-12  : Version 0.1.3c
