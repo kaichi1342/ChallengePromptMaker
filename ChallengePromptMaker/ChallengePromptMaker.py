@@ -27,13 +27,15 @@ import  os,random, json
 from datetime import datetime
 
  
-from PyQt6.QtCore import ( Qt, QSize,  QTimer )
- 
+try: 
+    from PyQt6.QtCore import ( Qt, QSize,  QTimer )
+    from PyQt6.QtWidgets import ( QVBoxLayout, QWidget, QLabel,  QGridLayout,  QToolButton  )
 
-from PyQt6.QtWidgets import ( 
-        QVBoxLayout, QWidget, QLabel,  QGridLayout,  QToolButton  
-)
+except ImportError:
+    from PyQt5.QtCore import ( Qt, QSize,  QTimer )
+    from PyQt5.QtWidgets import ( QVBoxLayout, QWidget, QLabel,  QGridLayout,  QToolButton  )
 
+    
 
 from .CPM_ColorManager import *
 from .CPM_CategoryList import *
@@ -89,8 +91,6 @@ class ChallengePromptMaker(DockWidget):
         self.roll_count   = self.settings["roll_count"] 
 
          
-        
-        
     def getActiveCategory(self):
         active_category = [] 
         for i in range(0, self.roll_limit ): 
@@ -136,11 +136,11 @@ class ChallengePromptMaker(DockWidget):
         self.colorbox3 = ColorBox()
         self.colorbox4 = ColorBox()
         
-        self.button_generate =  QToolButton()
-        self.button_configure =  QToolButton() 
-        self.button_time_s =  QToolButton()  
-        self.button_time_r =  QToolButton()  
-        self.button_color =  QToolButton()  
+        self.button_generate    =  QToolButton()
+        self.button_configure   =  QToolButton() 
+        self.button_time_s      =  QToolButton()  
+        self.button_time_r      =  QToolButton()  
+        self.button_color       =  QToolButton()  
         
         self.button_generate.setIcon( Krita.instance().icon("document-new") )     
         self.button_configure.setIcon( Krita.instance().icon("configure") )          
@@ -167,7 +167,6 @@ class ChallengePromptMaker(DockWidget):
         self.prompt_container.setRowStretch(4, 2) 
 
         self.connectButtons()  
-
        
         self.challenge_container.addWidget(self.prompt_widget)
     
@@ -212,7 +211,7 @@ class ChallengePromptMaker(DockWidget):
         self.colorbox2.disconnect() 
         self.colorbox3.disconnect() 
         self.colorbox4.disconnect()  
-
+ 
     #TIMER SETTING
     def setTime(self,label_box, step = 0):
         sec = self.time_limit 
@@ -322,9 +321,12 @@ class ChallengePromptMaker(DockWidget):
         self.colorbox4.changeColorHSV( cm.pickHue(hue, random.randint(170, 190)), cm.pickSat(sat, True), cm.pickVal(val, True))
         
          
-
     
     def setFGColor(self,ColorBox):   
+        canvas = Krita.instance().activeWindow().activeView().canvas()
+        if(canvas is None):
+            return False
+
         color_to_set = self.color_manager.setupColor(ColorBox.color) 
         Krita.instance().activeWindow().activeView().setForeGroundColor(color_to_set) 
 
