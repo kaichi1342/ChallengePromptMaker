@@ -188,6 +188,9 @@ if not enable it by going to Settings -> Configure Krita -> **Python Plugin Mana
 - Krita 6.0 beta 2 
 
 ### Release Log
+2026-12-12  : Version 0.1.3c
+- Merge branch for PyQt5 and PyQt6
+- Fix multi-window bug
 
 2026-02-28  : Version 0.1.3b
 - Port to PyQt6
